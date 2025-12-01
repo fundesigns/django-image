@@ -21,12 +21,17 @@ COPY scripts/wait-for-db.py /usr/local/bin/wait-for-db
 COPY scripts/entrypoint.sh  /usr/local/bin/entrypoint
 RUN chmod +x /usr/local/bin/wait-for-db /usr/local/bin/entrypoint
 
-# Non-root user
-RUN adduser -S -u 10001 django
+WORKDIR /usr/src/app
+
+# Create a non-root user and group
+RUN addgroup -S django && adduser -S django -G django
+# Change ownership of the directory to the new user
+RUN chown -R django:django /usr/src/app
+# Switch to the non-root user
 USER django
 
-WORKDIR /usr/src/app
 ENV PATH="$PATH:/home/django/.local/bin"
+RUN mkdir staticfiles
 
 # Keep this minimal: only deps ALL services share
 COPY requirements.txt base-requirements.txt

@@ -12,7 +12,7 @@ jobs:
       contents: read
       packages: write   # needed to push to GHCR
     env:
-      IMAGE_NAME: ghcr.io/lascade-co/django
+      IMAGE_NAME: ghcr.io/fundesigns/django
     steps:
       - name: Checkout
         uses: actions/checkout@v4
